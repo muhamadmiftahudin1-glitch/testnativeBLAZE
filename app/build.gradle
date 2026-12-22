@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.pbblazemobile.webgame'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.pbblazemobile.webgame'
+        minSdk 21          // Android 5.0+ (HP lama / RAM kecil tetap terdukung)
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // APK langsung bisa diinstal (ditandatangani dengan debug key).
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Dipakai untuk menjalankan skrip optimasi SEBELUM script game dimuat.
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
